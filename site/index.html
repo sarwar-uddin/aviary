@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aviary: a field guide to the birds of Bangladesh</title>
+<meta name="description" content="All 828 bird species recorded in Bangladesh, with photos, English, Bangla and scientific names, field notes and calls. A free, offline Android field guide, and this page is the guide too.">
+<meta name="theme-color" content="#F3ECDB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1F18" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Aviary · বাংলাদেশের পাখি">
+<meta property="og:description" content="A field guide to all 828 birds of Bangladesh: photos, Bangla names, calls and a birdwatch log. Free, offline, no trackers.">
+<meta property="og:image" content="https://sarwaruddin.com/aviary/assets/icon-192.png">
+<meta property="og:url" content="https://sarwaruddin.com/aviary/">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="data/birds.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ornament" viewBox="0 0 120 16"><path d="M0 8h46M74 8h46" stroke="currentColor" stroke-width=".8"/><path d="M60 2c-4 0-7 3-7 6s3 6 7 6c-2-1-4-3-4-6s2-5 4-6zm0 0c4 0 7 3 7 6s-3 6-7 6c2-1 4-3 4-6s-2-5-4-6z" fill="currentColor"/><circle cx="50" cy="8" r="1.2" fill="currentColor"/><circle cx="70" cy="8" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<header class="bar">
+  <a class="home" href="https://sarwaruddin.com/">← sarwaruddin.com</a>
+  <nav>
+    <a href="#guide">Guide</a>
+    <a href="#month">This month</a>
+    <a href="#red">Red pages</a>
+    <a href="#app">The app</a>
+    <a href="https://github.com/sarwar-uddin/aviary">Source</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <svg class="flock" viewBox="0 0 1400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g class="drift">
+      <g class="b" style="--x:0;--y:60;--d:.0s;--s:1"><path d="M-12 0q6-7 12 0q6-7 12 0"/></g>
+      <g class="b" style="--x:-40;--y:82;--d:.25s;--s:.85"><path d="M-12 0q6-7 12 0q6-7 12 0"/></g>
+      <g class="b" style="--x:-78;--y:100;--d:.5s;--s:.8"><path d="M-12 0q6-7 12 0q6-7 12 0"/></g>
+      <g class="b" style="--x:-36;--y:40;--d:.15s;--s:.9"><path d="M-12 0q6-7 12 0q6-7 12 0"/></g>
+      <g class="b" style="--x:-74;--y:22;--d:.4s;--s:.75"><path d="M-12 0q6-7 12 0q6-7 12 0"/></g>
+      <g class="b" style="--x:-112;--y:6;--d:.6s;--s:.7"><path d="M-12 0q6-7 12 0q6-7 12 0"/></g>
+      <g class="b" style="--x:-118;--y:118;--d:.7s;--s:.7"><path d="M-12 0q6-7 12 0q6-7 12 0"/></g>
+    </g>
+  </svg>
+
+  <div class="hero-in">
+    <div class="title">
+      <p class="kicker">A field guide to the birds of Bangladesh</p>
+      <h1>Aviary</h1>
+      <p class="bn-title" lang="bn">বাংলাদেশের পাখি</p>
+      <p class="lede">Every one of the <strong>828 species</strong> recorded in Bangladesh, from the drongo on the electric wire to the spoon-billed sandpiper on the mudflats of the coast. Photos, names in English, বাংলা and Latin, field notes, calls and songs, and a birdwatching log. Built to work in the haor with no signal.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://fdroid.link/#https://sarwaruddin.com/fdroid/repo?fingerprint=DD7AF3697FA9B2C0F8B597DBA1B9172F5A7D5353F5385E733A6813480B7B6F32">Get it on F-Droid</a>
+        <a class="btn" href="#guide">Open the guide here</a>
+      </div>
+      <p class="meta">Free software, GPL-3.0 · Android 8.0+ · works offline · no ads, no trackers</p>
+    </div>
+
+    <article class="plate today" id="today" aria-live="polite">
+      <div class="plate-photo skeleton"></div>
+      <div class="plate-body"><p class="smallcaps">Plate of the day</p><p class="loading">Opening the guide…</p></div>
+    </article>
+  </div>
+
+  <dl class="tally" id="tally">
+    <div><dt>species</dt><dd>828</dd></div>
+    <div><dt>families</dt><dd>100</dd></div>
+    <div><dt>with calls</dt><dd>775</dd></div>
+    <div><dt>Bangla names</dt><dd>716</dd></div>
+    <div><dt>on the Red List</dt><dd>52</dd></div>
+    <div><dt>trackers</dt><dd>0</dd></div>
+  </dl>
+</section>
+
+<main>
+
+<section id="guide" class="guide">
+  <header class="sec-head">
+    <p class="smallcaps">Part one</p>
+    <h2>The guide</h2>
+    <svg class="orn" aria-hidden="true"><use href="#ornament"/></svg>
+    <p class="intro">All the plates from the app, in taxonomic order, as the printed guides do it: ducks first, songbirds last. Search in any of the three languages, or narrow it down. Tap a bird for its page and its call.</p>
+  </header>
+
+  <div class="controls" id="controls">
+    <label class="search">
+      <span class="sr">Search birds</span>
+      <input id="q" type="search" placeholder="Search 828 birds: English, বাংলা or Latin" autocomplete="off" spellcheck="false">
+    </label>
+    <div class="chips" role="group" aria-label="Filter">
+      <button class="chip on" data-f="all">All</button>
+      <button class="chip" data-f="resident"><i class="dot resident"></i>Resident</button>
+      <button class="chip" data-f="winter"><i class="dot winter"></i>Winter</button>
+      <button class="chip" data-f="summer"><i class="dot summer"></i>Summer</button>
+      <button class="chip" data-f="threatened"><i class="dot threat"></i>Threatened</button>
+      <button class="chip" data-f="calls">♪ With calls</button>
+    </div>
+    <div class="row2">
+      <span class="count" id="count">828 birds</span>
+      <label class="jump"><span class="sr">Jump to family</span>
+        <select id="family"><option value="">Jump to a family…</option></select>
+      </label>
+    </div>
+  </div>
+
+  <div id="wall" class="wall"></div>
+  <p class="empty" id="empty" hidden>No bird by that name in the checklist. Try the Latin name, or fewer letters.</p>
+</section>
+
+<section id="month" class="month">
+  <header class="sec-head">
+    <p class="smallcaps">Part two</p>
+    <h2>This month</h2>
+    <svg class="orn" aria-hidden="true"><use href="#ornament"/></svg>
+    <p class="intro">Bangladesh sits on the Central Asian Flyway. From October the ducks, waders and warblers come down from Siberia and the Himalaya to winter in the haors, chars and mudflats, and in spring they go back. Pick a month to see who should be here.</p>
+  </header>
+  <div class="months" id="months" role="tablist" aria-label="Month"></div>
+  <div class="month-hero">
+    <div>
+      <p class="month-name" id="month-name">December</p>
+      <p class="month-count" id="month-count"></p>
+    </div>
+    <div class="prop">
+      <div class="propbar" id="prop-bar"></div>
+      <ul class="legend" id="prop-legend"></ul>
+    </div>
+  </div>
+  <h3 class="smallcaps rule"><span id="visitors-title">Visitors this month</span></h3>
+  <div class="ribbon" id="visitors"></div>
+  <p class="fine">Seasons are curated for 453 species from published checklists; some are marked medium confidence. Windows follow the app: winter visitors October to March, summer visitors March to September, passage migrants in spring and autumn.</p>
+</section>
+
+<section id="red" class="red">
+  <header class="sec-head">
+    <p class="smallcaps">Part three</p>
+    <h2>The red pages</h2>
+    <svg class="orn" aria-hidden="true"><use href="#ornament"/></svg>
+    <p class="intro">Fifty-two of the birds on the Bangladesh list are globally threatened on the IUCN Red List. Some still turn up every winter; some haven't been seen here in decades. In the app their status is marked in rust, the only place that colour is used.</p>
+  </header>
+  <div id="redwall" class="wall red-wall"></div>
+</section>
+
+<section id="app" class="app">
+  <header class="sec-head">
+    <p class="smallcaps">Part four</p>
+    <h2>In your pocket</h2>
+    <svg class="orn" aria-hidden="true"><use href="#ornament"/></svg>
+  </header>
+  <div class="app-grid">
+    <div class="strip" tabindex="0" aria-label="App screenshots, scroll sideways">
+      <figure><img src="assets/screens/birds.webp" alt="Birds: bird of the day, search and the family list" width="360" height="800" loading="lazy"><figcaption>Birds</figcaption></figure>
+      <figure><img src="assets/screens/bird.webp" alt="A bird's page with a photo plate and at-a-glance facts" width="360" height="800" loading="lazy"><figcaption>Bird page</figcaption></figure>
+      <figure><img src="assets/screens/calls.webp" alt="Calls and songs with sonograms" width="360" height="800" loading="lazy"><figcaption>Calls &amp; songs</figcaption></figure>
+      <figure><img src="assets/screens/month.webp" alt="This month: residents and visitors" width="360" height="800" loading="lazy"><figcaption>This month</figcaption></figure>
+      <figure><img src="assets/screens/log.webp" alt="My log: life list and sightings" width="360" height="800" loading="lazy"><figcaption>My log</figcaption></figure>
+    </div>
+    <div class="notes">
+      <ol class="field-notes">
+        <li><b>Offline first.</b> The whole guide and a photo of every species ship inside the app. Full-size photos and calls load when there's signal and are kept after that.</li>
+        <li><b>My log.</b> A life list and a sightings journal with count, time, place and optional GPS. It stays on the phone. There's no account and no server.</li>
+        <li><b>This month.</b> The same view as above, in your pocket, with a frost band for the winter months.</li>
+        <li><b>Bangla names</b> for 716 species, from the Bangla Wikipedia checklist and the schedule of the Wildlife (Conservation and Security) Act 2012.</li>
+      </ol>
+      <div class="install">
+        <h3 class="smallcaps rule"><span>Install</span></h3>
+        <p><b>F-Droid, with updates:</b> install <a href="https://f-droid.org/">F-Droid</a> or Droid-ify, then <a href="https://fdroid.link/#https://sarwaruddin.com/fdroid/repo?fingerprint=DD7AF3697FA9B2C0F8B597DBA1B9172F5A7D5353F5385E733A6813480B7B6F32">add my repository</a> (QR code at <a href="https://sarwaruddin.com/fdroid/">sarwaruddin.com/fdroid</a>).</p>
+        <p><b>Or the APK</b> (29 MB, Android 8.0+) from <a href="https://github.com/sarwar-uddin/aviary/releases/latest">GitHub Releases</a>.</p>
+        <p class="fine">Signing certificate SHA-256 begins <code>105e0935</code>.</p>
+      </div>
+    </div>
+  </div>
+
+  <aside class="corrections">
+    <svg class="orn" aria-hidden="true"><use href="#ornament"/></svg>
+    <p><b>Know Bangladesh's birds?</b> Seasons and field notes for about 450 species were curated from published sources, and many are marked medium confidence. If something looks wrong, a name, a season, a bird that hasn't been seen here since the 1980s, please <a href="https://github.com/sarwar-uddin/aviary/issues">open an issue</a>. Every correction goes into the next release.</p>
+  </aside>
+</section>
+
+</main>
+
+<footer>
+  <p><b>Credits.</b> Checklist: Wikipedia, <i>List of birds of Bangladesh</i> (Clements taxonomy), CC BY-SA 4.0. Text: Wikipedia contributors, CC BY-SA 4.0. Names, status and links: Wikidata, CC0. Photos: Wikimedia Commons photographers, credited on every plate, under their own licences. Recordings: xeno-canto recordists, mostly CC BY-NC-SA, credited on every clip and streamed from <a href="https://xeno-canto.org/">xeno-canto.org</a>. Species that xeno-canto restricts to protect them from trapping have no recordings. Type: Fraunces, Libre Franklin and Noto Serif Bengali, <a href="assets/fonts/OFL.txt">SIL OFL 1.1</a>.</p>
+  <p>Aviary is free software under the <a href="https://github.com/sarwar-uddin/aviary/blob/main/LICENSE">GNU GPL v3.0</a>. The icon is a greater racket-tailed drongo, <span lang="bn">ভীমরাজ</span>. Made by <a href="https://sarwaruddin.com/">Sarwar Uddin</a> in Dhaka.</p>
+</footer>
+
+<dialog id="plate" class="sheet" aria-labelledby="sheet-en">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <div id="sheet-body"></div>
+</dialog>
+
+<script src="guide.js" defer></script>
+</body>
+</html>
