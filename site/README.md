@@ -8,3 +8,7 @@ The page is a working copy of the guide on the web: all 828 species, search in E
 - Full-size photos load from Wikimedia Commons and calls stream from xeno-canto; each is credited where it appears. Nothing from xeno-canto is copied into the repo.
 - Fonts: Fraunces, Libre Franklin and Noto Serif Bengali (SIL OFL 1.1), subset with pyftsubset.
 - Preview locally: `python3 -m http.server -d site`.
+
+Round 2 (interactive):
+- `game.js`: the Field test. "Who's calling?" and "Name that bird", three levels (a hand-picked list of 100 garden birds, winter wetland families, the full list), answers in English/Bangla/Latin, decoys from the same family first. Best scores live in localStorage. `NO_PHOTO_QUIZ` keeps eggs, specimens and old lithographs out of the photo rounds.
+- `vibe.js`: the hero follows Dhaka's time of day (override with `?tod=dawn|day|dusk|night`), a flock that scatters from the pointer, perched birds on the section rules, opt-in ambient birdsong, the mimicking drongo, and tile tilt. Weak devices (deviceMemory ≤ 2 or ≤ 4 cores) and reduced motion get the static version.

@@ -31,14 +31,18 @@
   <a class="home" href="https://sarwaruddin.com/">← sarwaruddin.com</a>
   <nav>
     <a href="#guide">Guide</a>
+    <a href="#test">Field test</a>
     <a href="#month">This month</a>
     <a href="#red">Red pages</a>
     <a href="#app">The app</a>
     <a href="https://github.com/sarwar-uddin/aviary">Source</a>
+    <button class="snd" id="snd" type="button" aria-pressed="false" title="Ambient birdsong"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Ambience</span></button>
   </nav>
 </header>
 
-<section class="hero">
+<section class="hero" id="hero">
+  <div class="sky" aria-hidden="true"><i class="moon"></i></div>
+  <div class="owl" aria-hidden="true"><svg viewBox="0 0 120 60"><path d="M0 52 C30 46 70 47 120 40 L120 60 L0 60Z" fill="currentColor" opacity=".9"/><path d="M38 50c-2-14 4-26 16-26s18 12 16 26z" fill="currentColor"/><path d="M42 27l-3-8 8 5M66 27l3-8-8 5" fill="currentColor"/><g class="eyes"><circle cx="48" cy="34" r="4.2"/><circle cx="60" cy="34" r="4.2"/></g></svg></div>
   <svg class="flock" viewBox="0 0 1400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <g class="drift">
       <g class="b" style="--x:0;--y:60;--d:.0s;--s:1"><path d="M-12 0q6-7 12 0q6-7 12 0"/></g>
@@ -53,6 +57,10 @@
 
   <div class="hero-in">
     <div class="title">
+      <button class="drongo" id="drongo" type="button" aria-label="Poke the drongo: it mimics other birds">
+        <img src="assets/icon.svg" alt="" width="84" height="84">
+        <span class="bubble" id="bubble" role="status"></span>
+      </button>
       <p class="kicker">A field guide to the birds of Bangladesh</p>
       <h1>Aviary</h1>
       <p class="bn-title" lang="bn">বাংলাদেশের পাখি</p>
@@ -62,6 +70,7 @@
         <a class="btn" href="#guide">Open the guide here</a>
       </div>
       <p class="meta">Free software, GPL-3.0 · Android 8.0+ · works offline · no ads, no trackers</p>
+      <p class="tod" id="tod-line"></p>
     </div>
 
     <article class="plate today" id="today" aria-live="polite">
@@ -115,9 +124,37 @@
   <p class="empty" id="empty" hidden>No bird by that name in the checklist. Try the Latin name, or fewer letters.</p>
 </section>
 
-<section id="month" class="month">
+<section id="test" class="test">
   <header class="sec-head">
     <p class="smallcaps">Part two</p>
+    <h2>Field test</h2>
+    <svg class="orn" aria-hidden="true"><use href="#ornament"/></svg>
+    <p class="intro">Ten birds. Know them by ear, or by sight, in English, বাংলা or Latin. The wrong answers come from the same family, so a drongo will be up against other drongos.</p>
+  </header>
+  <div class="game" id="game">
+    <div class="g-bar">
+      <div class="seg" role="tablist" aria-label="Game" data-k="mode">
+        <button role="tab" data-v="call" aria-selected="true">Who's calling?</button>
+        <button role="tab" data-v="name" aria-selected="false">Name that bird</button>
+      </div>
+      <div class="seg small" role="radiogroup" aria-label="Level" data-k="level">
+        <button role="radio" data-v="garden" aria-checked="true">Garden birds</button>
+        <button role="radio" data-v="wetland" aria-checked="false">Winter wetlands</button>
+        <button role="radio" data-v="all" aria-checked="false">All 828</button>
+      </div>
+      <div class="seg small" role="radiogroup" aria-label="Answer language" data-k="lang">
+        <button role="radio" data-v="en" aria-checked="true">English</button>
+        <button role="radio" data-v="bn" aria-checked="false" lang="bn">বাংলা</button>
+        <button role="radio" data-v="sci" aria-checked="false"><i>Latin</i></button>
+      </div>
+    </div>
+    <div class="g-stage" id="g-stage" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="month" class="month">
+  <header class="sec-head">
+    <p class="smallcaps">Part three</p>
     <h2>This month</h2>
     <svg class="orn" aria-hidden="true"><use href="#ornament"/></svg>
     <p class="intro">Bangladesh sits on the Central Asian Flyway. From October the ducks, waders and warblers come down from Siberia and the Himalaya to winter in the haors, chars and mudflats, and in spring they go back. Pick a month to see who should be here.</p>
@@ -140,7 +177,7 @@
 
 <section id="red" class="red">
   <header class="sec-head">
-    <p class="smallcaps">Part three</p>
+    <p class="smallcaps">Part four</p>
     <h2>The red pages</h2>
     <svg class="orn" aria-hidden="true"><use href="#ornament"/></svg>
     <p class="intro">Fifty-two of the birds on the Bangladesh list are globally threatened on the IUCN Red List. Some still turn up every winter; some haven't been seen here in decades. In the app their status is marked in rust, the only place that colour is used.</p>
@@ -150,7 +187,7 @@
 
 <section id="app" class="app">
   <header class="sec-head">
-    <p class="smallcaps">Part four</p>
+    <p class="smallcaps">Part five</p>
     <h2>In your pocket</h2>
     <svg class="orn" aria-hidden="true"><use href="#ornament"/></svg>
   </header>
@@ -197,5 +234,7 @@
 </dialog>
 
 <script src="guide.js" defer></script>
+<script src="game.js" defer></script>
+<script src="vibe.js" defer></script>
 </body>
 </html>

@@ -76,6 +76,9 @@
     cur.querySelector('.sono').classList.remove('playing');
     cur = null;
   }
+  const focus = (on) => document.dispatchEvent(new CustomEvent('aviary:audio', { detail: on }));
+  audio.addEventListener('play', () => focus(true));
+  audio.addEventListener('pause', () => focus(false));
   audio.addEventListener('ended', () => { audio.pause(); stop(); });
   audio.addEventListener('error', () => { if (cur) { cur.querySelector('.call-cap').insertAdjacentText('afterbegin', 'Could not stream this one. '); stop(); } });
   audio.addEventListener('timeupdate', () => {
@@ -100,7 +103,7 @@
   const day = Math.floor((Date.now() + 6 * 3600e3) / 864e5);
   const pool = birds.filter((b) => b.t && b.p && b.c && b.x && b.se);
   const today = pool[(day * 7919) % pool.length];
-  $('#today').innerHTML = `
+  $('#today').innerHTML = `<div class="face front">
     <div class="plate-photo">${photo(today, true)}</div>
     <div class="plate-body">
       <div class="plate-top"><p class="smallcaps">Plate of the day</p><span class="plate-no">No. ${today.n}</span></div>
@@ -110,8 +113,26 @@
       <div class="tags">${tags(today)}</div>
       <p class="fact">${esc(today.x[0])}</p>
       ${callHtml(today.c[0], 0)}
-      <button class="open-plate" data-i="${esc(today.i)}">Open the full page →</button>
+      <div class="plate-actions"><button class="open-plate" data-i="${esc(today.i)}">Open the full page →</button>
+      <button class="turn" type="button" aria-label="Turn the plate over">Turn over ↻</button></div>
+    </div></div>
+    <div class="face back" aria-hidden="true">
+      <div class="plate-body">
+        <div class="plate-top"><p class="smallcaps">Field notes</p><span class="plate-no">No. ${today.n}</span></div>
+        <h2 class="en">${esc(today.e)}</h2>
+        ${today.b ? `<p class="bn" lang="bn">${esc(today.b)}</p>` : ''}
+        <ol class="notes-list">${today.x.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+        ${today.sm ? `<p class="back-sm">${esc(today.sm)}</p>` : ''}
+        <p class="back-meta">${esc((fam.get(today.f) || {}).c || '')} · <i>${esc((fam.get(today.f) || {}).n || '')}</i> · ${esc(IUCN[today.r] || '')}</p>
+        <button class="turn" type="button">↺ Turn back</button>
+      </div>
     </div>`;
+  $('#today').addEventListener('click', (e) => {
+    if (!e.target.closest('.turn')) return;
+    const card = $('#today'), flipped = card.classList.toggle('flipped');
+    card.querySelector('.front').setAttribute('aria-hidden', String(flipped));
+    card.querySelector('.back').setAttribute('aria-hidden', String(!flipped));
+  });
 
   // ---------- the guide wall
   const wall = $('#wall');
@@ -240,4 +261,7 @@
   const route = () => { const m = location.hash.match(/^#bird\/(.+)$/); if (m) openBird(decodeURIComponent(m[1]), false); else if (dlg.open) dlg.close(); };
   addEventListener('popstate', route);
   route();
+
+  window.aviary = { birds, byId, fam, openBird, tile, esc, SEASON, IUCN, THREAT };
+  document.dispatchEvent(new CustomEvent('aviary:ready'));
 })();
